@@ -42,13 +42,13 @@
 }
 
 [data-theme="dark"] {
-    --bg: #0B1B45;
-    --surface: #0F2366;
-    --text: #EBF6FF;
-    --muted: #C5CCE6;
-    --border: #2C3A78;
-    --soft: #0E1F4F;
-    --brand-soft: #1B1F5E;
+    --bg: #0F1117;
+    --surface: #181B24;
+    --text: #ECEDF2;
+    --muted: #A6ABBD;
+    --border: #2A2E3B;
+    --soft: #13161E;
+    --brand-soft: #241B3A;
 }
 
 /* ---------- 2. Base ---------- */
