@@ -970,10 +970,16 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .marquee__item.is-block { padding: 0; }
 .marquee__item.is-block img { object-fit: cover; border-radius: 15px; }
 
-/* Dark mode - Service buttons */
-[data-theme="dark"] .service-card a.btn,
-[data-theme="dark"] .service-card .btn--outline,
-[data-theme="dark"] .service-card .btn-on-dark {
-    color: #FFFFFF !important;
-    -webkit-text-fill-color: #FFFFFF !important;
+.service-card .btn--outline {
+  background-color: #7c3aed !important; /* خلفية الزر */
+  color: #ffffff !important;            /* الكلام */
+  border-color: #7c3aed !important;     /* الإطار */
+}
+
+.service-card .btn--outline:hover {
+  background-color: #9333ea !important; /* عند وقوف الماوس */
+}
+
+.service-card .btn--outline svg {
+  color: #ffffff !important;            /* السهم */
 }
