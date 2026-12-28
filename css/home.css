@@ -213,7 +213,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     position: relative;
     padding: 8px 14px;
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
     font-family: 'Thmanyah Sans', 'IBM Plex Sans Arabic', sans-serif;  /* السطر الجديد */
     color: var(--muted);
     border-radius: 11px;
@@ -296,7 +296,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     gap: 10px;
     font-size: 12px;
     letter-spacing: .12em;
-    font-weight: 500;
+    font-weight: 700;
     color: var(--brand-2);
     text-transform: uppercase;
     font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -689,7 +689,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .project__type {
     font-size: 12px;
     color: #C2A4F4;
-    font-weight: 500;
+    font-weight: 700;
 }
 .project h3 { font-size: 24px; font-weight: 700; margin: 4px 0 6px; }
 .project p { font-size: 14px; color: #C5CCE6; }
@@ -1045,4 +1045,18 @@ header nav a[aria-current="page"]:hover {
     .services .service h3 { font-size: 15px; }
     .services .service p { font-size: 13px; }
     .services .service .btn { padding: 10px 12px; font-size: 13px; }
+}
+@media (max-width: 720px) {
+    .services .service h3 {
+        font-size: 17px;    /* كان 15px */
+        font-weight: 700;   /* 700 = Bold */
+    }
+}
+:root:not([data-theme="dark"]) .theme__platform {
+    color: #7c3aed;
+    background: #ede9fe;
+}
+
+:root:not([data-theme="dark"]) .theme .link-arrow {
+    color: #7c3aed;
 }
