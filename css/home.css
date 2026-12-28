@@ -1060,3 +1060,6 @@ header nav a[aria-current="page"]:hover {
 :root:not([data-theme="dark"]) .theme .link-arrow {
     color: #7c3aed;
 }
+.btn:hover {
+    box-shadow: none !important;
+}
