@@ -1063,3 +1063,26 @@ header nav a[aria-current="page"]:hover {
 .btn:hover {
     box-shadow: none !important;
 }
+@media (max-width: 720px) {
+    .services .service:not(.service--featured) .service__icon {
+        animation: icon-relay 9s ease-in-out infinite both;
+    }
+    .services .service:nth-child(3) .service__icon { animation-delay: 1.5s; }
+    .services .service:nth-child(4) .service__icon { animation-delay: 3s; }
+    .services .service:nth-child(5) .service__icon { animation-delay: 4.5s; }
+    .services .service:nth-child(6) .service__icon { animation-delay: 6s; }
+    .services .service:nth-child(7) .service__icon { animation-delay: 7.5s; }
+}
+
+@keyframes icon-relay {
+    8%, 16% {
+        background: #7c3aed;
+        color: #fff;
+        transform: translateY(-4px);
+    }
+    0%, 24%, 100% {
+        background: var(--brand-soft);
+        color: var(--brand-2);
+        transform: none;
+    }
+}
