@@ -255,7 +255,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     color: #EBF6FF;
     background:
         radial-gradient(1200px 600px at 85% 10%, rgba(139, 74, 227, .45), transparent 60%),
-        linear-gradient(160deg, #0B1B45 0%, #14246E 45%, #5B2BFF 100%);
+        linear-gradient(160deg, #0B1B45 0%, #14246E 45%, #14246E 100%);
 }
 
 .hero__glow {
