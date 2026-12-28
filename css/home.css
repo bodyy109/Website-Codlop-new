@@ -983,3 +983,9 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .service-card .btn--outline svg {
   color: #ffffff !important;            /* السهم */
 }
+header a.active,
+header a.is-active,
+header a[aria-current="page"] {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+}
