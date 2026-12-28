@@ -989,3 +989,14 @@ header a[aria-current="page"] {
   background-color: #7c3aed !important;
   color: #ffffff !important;
 }
+header nav a:hover {
+  background-color: #ede9fe !important; /* بنفسجي فاتح */
+  color: #6d28d9 !important;            /* كلام بنفسجي غامق */
+}
+
+header nav a.active:hover,
+header nav a.is-active:hover,
+header nav a[aria-current="page"]:hover {
+  background-color: #7c3aed !important;
+  color: #ffffff !important;
+}
