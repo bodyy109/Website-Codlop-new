@@ -1063,3 +1063,31 @@ header nav a[aria-current="page"]:hover {
 .btn:hover {
     box-shadow: none !important;
 }
+.section__head h2 em {
+    position: relative;
+    display: inline-block;
+}
+
+.section__head h2 em::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -8px;
+    height: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8C40 3 90 10 130 6S180 4 198 5' fill='none' stroke='%238B4AE3' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+@supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .section__head h2 em::after {
+            animation: draw-line linear both;
+            animation-timeline: view();
+            animation-range: entry 80% cover 40%;
+        }
+    }
+}
+
+@keyframes draw-line {
+    from { clip-path: inset(0 0 0 100%); }
+    to   { clip-path: inset(0); }
+}
