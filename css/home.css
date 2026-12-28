@@ -1016,3 +1016,19 @@ header nav a[aria-current="page"]:hover {
 .btn--primary::after {
   display: none !important; /* يشيل أي لمعة فوق الزرار */
 }
+/* أيقونات وأرقام كروت الخدمات */
+:root:not([data-theme="dark"]) .service:not(.service--featured) .service__icon,
+:root:not([data-theme="dark"]) .service:not(.service--featured) .card__index {
+    color: #7c3aed;
+}
+
+/* الجزء التاني من عناوين السكاشن */
+:root:not([data-theme="dark"]) .section:not(.section--dark) .section__head h2 em {
+    background: none;
+    color: #7c3aed;
+}
+
+/* وصف كارت تطبيقات الجوال */
+.service.service--featured p {
+    color: #C9CCF2;
+}
