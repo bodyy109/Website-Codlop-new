@@ -24,12 +24,12 @@
     --soft: #EAEEF8;
 
     --brand: #7c3aed;
-    --brand-2: #8B4AE3;
+    --brand-2: #f5f3f8;
     --brand-soft: #ECEBFF;
     --navy: #0B1B45;
     --deep: #0B1B45;
-    --cyan: #8B4AE3;
-    --teal: #8B4AE3;
+    --cyan: #f3f3f3;
+    --teal: #fafafa;
 
     --radius-lg: 24px;
     --radius-md: 18px;
@@ -214,6 +214,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     padding: 8px 14px;
     font-size: 14px;
     font-weight: 500;
+    font-family: 'Thmanyah Sans', 'IBM Plex Sans Arabic', sans-serif;  /* السطر الجديد */
     color: var(--muted);
     border-radius: 11px;
     transition: color .3s, background .3s;
