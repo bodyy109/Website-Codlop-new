@@ -969,6 +969,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* لوجوهات الفريق: لوجو شفاف داخل التايل، أو بانر كامل يغطي التايل */
 .marquee__item.is-block { padding: 0; }
 .marquee__item.is-block img { object-fit: cover; border-radius: 15px; }
+
 /* Dark mode - Service buttons */
 [data-theme="dark"] .service-card a.btn,
 [data-theme="dark"] .service-card .btn--outline,
