@@ -1063,3 +1063,19 @@ header nav a[aria-current="page"]:hover {
 .btn:hover {
     box-shadow: none !important;
 }
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #8B4AE3, #C2A4F4);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .5s var(--ease-out);
+    pointer-events: none;
+}
+
+.card:hover::after {
+    transform: scaleX(1);
+}
