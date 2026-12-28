@@ -23,7 +23,7 @@
     --border: #DCE1EE;
     --soft: #EAEEF8;
 
-    --brand: #4A1D78;
+    --brand: #ffffff;
     --brand-2: #8B4AE3;
     --brand-soft: #ECEBFF;
     --navy: #0B1B45;
@@ -130,7 +130,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
     background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
     box-shadow: var(--shadow-glow);
 }
-.btn--primary:hover { box-shadow: 0 22px 48px -12px rgba(139, 74, 227, .7); }
+.btn--primary:hover { box-shadow: 0 22px 48px -12px rgba(255, 255, 255, 0.7); }
 
 .btn--ghost {
     color: #fff;
@@ -969,3 +969,10 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 /* لوجوهات الفريق: لوجو شفاف داخل التايل، أو بانر كامل يغطي التايل */
 .marquee__item.is-block { padding: 0; }
 .marquee__item.is-block img { object-fit: cover; border-radius: 15px; }
+/* Dark mode - Service buttons */
+[data-theme="dark"] .service-card a.btn,
+[data-theme="dark"] .service-card .btn--outline,
+[data-theme="dark"] .service-card .btn-on-dark {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
