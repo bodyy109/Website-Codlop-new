@@ -6,11 +6,22 @@
    ضع ملفات الخط داخل مجلد fonts/ بالأسماء المذكورة.
    لو الملفات مش موجودة، المتصفح بيستخدم الخط الاحتياطي تلقائياً. */
 @font-face {
+   @font-face {
     font-family: 'Thmanyah Sans';
-    src: url('../fonts/Thmanyah-Sans.woff2') format('woff2'),
-         url('../fonts/Thmanyah-Sans.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
+    src: url('../fonts/thmanyahsans-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Thmanyah Sans';
+    src: url('../fonts/thmanyahsans-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Thmanyah Sans';
+    src: url('../fonts/thmanyahsans-Bold.otf') format('opentype');
+    font-weight: 600 900;
     font-display: swap;
 }
 
