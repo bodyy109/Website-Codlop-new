@@ -1000,3 +1000,18 @@ header nav a[aria-current="page"]:hover {
   background-color: #7c3aed !important;
   color: #ffffff !important;
 }
+.btn--primary,
+.btn--primary:hover {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+  border-color: #7c3aed !important;
+}
+
+.btn--primary:hover {
+  background: #6d28d9 !important; /* أغمق سنة عند الهوفر */
+}
+
+.btn--primary::before,
+.btn--primary::after {
+  display: none !important; /* يشيل أي لمعة فوق الزرار */
+}
