@@ -1097,3 +1097,13 @@ header nav a[aria-current="page"]:hover {
 .navbar.is-hidden {
     transform: none !important; /* الهيدر يفضل ثابت */
 }
+@font-face { font-family: 'TH Sans'; src: url('../fonts/thmanyahsans-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'TH Sans'; src: url('../fonts/thmanyahsans-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'TH Sans'; src: url('../fonts/thmanyahsans-Bold.woff2') format('woff2'); font-weight: 600 900; font-display: swap; }
+
+@font-face { font-family: 'TH Display'; src: url('../fonts/thmanyahserifdisplay-Medium.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
+@font-face { font-family: 'TH Display'; src: url('../fonts/thmanyahserifdisplay-Bold.woff2') format('woff2'); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: 'TH Display'; src: url('../fonts/thmanyahserifdisplay-Black.woff2') format('woff2'); font-weight: 800 900; font-display: swap; }
+
+*, *::before, *::after { font-family: 'TH Sans', sans-serif !important; }
+h1, h1 *, h2, h2 *, h3, h3 * { font-family: 'TH Display', 'TH Sans', serif !important; }
