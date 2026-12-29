@@ -293,24 +293,7 @@
     frame();
 })();
 </script>
-    const box = document.getElementById('timeline');
-    const line = box.querySelector('.timeline__line');
-    const fill = line.firstElementChild;
-    const steps = [...box.querySelectorAll('.tl')];
-    const SPEED = 0.005; // أقل = أبطأ
-    let current = 0;
-
-    function frame() {
-        const length = steps[steps.length - 1].offsetTop;
-        line.style.height = length + 'px';
-        const target = Math.min(Math.max((innerHeight * 0.7 - box.getBoundingClientRect().top) / length, 0), 1);
-        current += Math.max(-SPEED, Math.min(SPEED, target - current));
-        fill.style.transform = `scaleY(${current})`;
-        steps.forEach(s => s.classList.toggle('is-on', current > 0 && current * length >= s.offsetTop - 1));
-        requestAnimationFrame(frame);
-    }
-    frame();
-})();
+  
 </script>
     <!-- ========== SELECTED WORK ========== -->
     <section class="section section--dark" id="work">
