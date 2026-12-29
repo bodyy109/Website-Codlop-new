@@ -452,36 +452,31 @@
 
     <!-- ========== TESTIMONIALS ========== -->
 <style>
-.quotes { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
-.quote { margin: 0; padding: 28px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
-.quote--main { grid-row: span 2; background: #7c3aed; border-color: #7c3aed; }
-.quote blockquote { margin: 0; font-size: 15px; line-height: 1.9; }
-.quote--main blockquote { font-size: 24px; }
-.quote figcaption { font-size: 13px; color: #c5cce6; }
-.quote--main figcaption { color: #fff; }
-.quote figcaption b { display: block; font-size: 15px; color: #fff; }
-@media (max-width: 720px) {
-    .quotes { grid-template-columns: 1fr; }
-    .quote--main { grid-row: auto; }
-    .quote--main blockquote { font-size: 19px; }
-}
+@font-face { font-family: 'TH Quote'; src: url('fonts/thmanyahserifdisplay-Medium.woff2') format('woff2'); font-display: swap; }
+.quotes, .quotes * { font-family: 'TH Quote', serif !important; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.quote { margin: 0; padding: 28px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.quote blockquote { margin: 0; font-size: 18px; line-height: 1.9; }
+.quote figcaption { display: flex; align-items: center; gap: 12px; font-weight: 500; }
+.quote img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid #a78bfa; }
+@media (max-width: 800px) { .quotes { grid-template-columns: 1fr; } }
 </style>
 
 <section class="section section--dark">
     <div class="container">
         <div class="section__head section__head--light"><h2>آراء <em>عملائنا</em></h2></div>
         <div class="quotes">
-            <figure class="quote quote--main reveal">
-                <blockquote>[رأي العميل الأول]</blockquote>
-                <figcaption><b>[عبدالعزيز بن خالد]</b>[الصراحة شركة إحترافية تعاملت معهم في تطبيق دخوني وما قصروا طلعوا لنا بأفضل نتيجة ]</figcaption>
+            <figure class="quote reveal">
+                <blockquote>الصراحة شركة احترافية، تعاملت معهم في تطبيق دخوني وما قصروا، طلعوا لنا بأفضل نتيجة.</blockquote>
+                <figcaption><img src="images/clients/client1.jpg" alt="">عبدالعزيز بن خالد</figcaption>
             </figure>
             <figure class="quote reveal" style="--d:.15">
-                <blockquote>[رأي العميل التاني]</blockquote>
-                <figcaption><b>[ عبدالله عادل]</b>[ شكراً لكم ولخدماتكم الإحترافية صمموا لي موقع الكتروني إحترافي بأقل وقت وخدمة دعم ممتازة جداً]</figcaption>
+                <blockquote>شكراً لكم ولخدماتكم الاحترافية، صمموا لي موقع إلكتروني احترافي بأقل وقت، وخدمة دعم ممتازة جداً.</blockquote>
+                <figcaption><img src="images/clients/client2.jpg" alt="">عبدالله عادل</figcaption>
             </figure>
             <figure class="quote reveal" style="--d:.3">
-                <blockquote>[رأي العميل التالت]</blockquote>
-                <figcaption><b>[ فيصل بن عبدالعزيز]</b>[صراحة تعامل إحترافي ورد سريع على مدار ال 24 ساعه ان شاء الله مو أخر تعامل يعطيكم العافية ]</figcaption>
+                <blockquote>صراحة تعامل احترافي ورد سريع على مدار 24 ساعة، إن شاء الله مو آخر تعامل، يعطيكم العافية.</blockquote>
+                <figcaption><img src="images/clients/client3.jpg" alt="">فيصل بن عبدالعزيز</figcaption>
             </figure>
         </div>
     </div>
