@@ -450,6 +450,43 @@
         </div>
     </section>
 
+    <!-- ========== TESTIMONIALS ========== -->
+<style>
+.quotes { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.quote { margin: 0; padding: 28px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.quote--main { grid-row: span 2; background: #7c3aed; border-color: #7c3aed; }
+.quote blockquote { margin: 0; font-size: 15px; line-height: 1.9; }
+.quote--main blockquote { font-size: 24px; }
+.quote figcaption { font-size: 13px; color: #c5cce6; }
+.quote--main figcaption { color: #fff; }
+.quote figcaption b { display: block; font-size: 15px; color: #fff; }
+@media (max-width: 720px) {
+    .quotes { grid-template-columns: 1fr; }
+    .quote--main { grid-row: auto; }
+    .quote--main blockquote { font-size: 19px; }
+}
+</style>
+
+<section class="section section--dark">
+    <div class="container">
+        <div class="section__head section__head--light"><h2>آراء <em>عملائنا</em></h2></div>
+        <div class="quotes">
+            <figure class="quote quote--main reveal">
+                <blockquote>[رأي العميل الأول]</blockquote>
+                <figcaption><b>[عبدالعزيز بن خالد]</b>[الصراحة شركة إحترافية تعاملت معهم في تطبيق دخوني وما قصروا طلعوا لنا بأفضل نتيجة ]</figcaption>
+            </figure>
+            <figure class="quote reveal" style="--d:.15">
+                <blockquote>[رأي العميل التاني]</blockquote>
+                <figcaption><b>[ عبدالله عادل]</b>[ شكراً لكم ولخدماتكم الإحترافية صمموا لي موقع الكتروني إحترافي بأقل وقت وخدمة دعم ممتازة جداً]</figcaption>
+            </figure>
+            <figure class="quote reveal" style="--d:.3">
+                <blockquote>[رأي العميل التالت]</blockquote>
+                <figcaption><b>[ فيصل بن عبدالعزيز]</b>[صراحة تعامل إحترافي ورد سريع على مدار ال 24 ساعه ان شاء الله مو أخر تعامل يعطيكم العافية ]</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
     <!-- ========== FOOTER ========== -->
         </main>
 
