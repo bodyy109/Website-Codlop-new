@@ -1086,3 +1086,14 @@ header nav a[aria-current="page"]:hover {
         transform: none;
     }
 }
+.navbar,
+.navbar * ,
+.navbar *::before,
+.navbar *::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+.navbar.is-hidden {
+    transform: none !important; /* الهيدر يفضل ثابت */
+}
