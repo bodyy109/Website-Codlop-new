@@ -230,7 +230,88 @@
             </div>
         </div>
     </section>
+<!-- ========== HOW WE WORK ========== -->
+<style>
+.how { padding: 72px 0; }
+.how .section__head { justify-items: center; text-align: center; margin-bottom: 40px; }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); list-style: none; margin: 0; padding: 0; }
+.timeline__line { position: absolute; top: 23px; right: 12.5%; width: 75%; height: 2px; background: var(--border); }
+.timeline__line i { display: block; width: 100%; height: 100%; background: #7c3aed; transform: scaleX(0); transform-origin: right; }
+.tl { position: relative; display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 0 8px; text-align: center; }
+.tl span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--surface); border: 2px solid var(--border); color: #7c3aed; font-weight: 700; transition: transform .8s var(--ease-spring), background .6s, color .6s; }
+.tl div { flex: 1; width: 100%; padding: 22px 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); transition: transform .8s var(--ease-out), border-color .6s, box-shadow .8s; }
+.tl h3 { font-size: 18px; }
+.tl p { font-size: 14px; color: var(--muted); }
+.tl.is-on span { background: #7c3aed; border-color: #7c3aed; color: #fff; transform: scale(1.12); animation: tl-ring 1.4s ease-out; }
+.tl.is-on div { border-color: #7c3aed; box-shadow: var(--shadow-md); transform: translateY(-6px); }
+@keyframes tl-ring {
+    from { box-shadow: 0 0 0 0 rgba(124, 58, 237, .6); }
+    to   { box-shadow: 0 0 0 18px rgba(124, 58, 237, 0); }
+}
+@media (max-width: 800px) {
+    .timeline { grid-template-columns: 1fr; gap: 20px; }
+    .timeline__line { right: 23px; width: 2px; height: 0; }
+    .timeline__line i { transform: scaleY(0); transform-origin: top; }
+    .tl { flex-direction: row; align-items: flex-start; gap: 14px; padding: 0; text-align: right; }
+    .tl span { flex-shrink: 0; }
+}
+</style>
 
+<section class="section how">
+    <div class="container">
+        <div class="section__head"><h2>كيف <em>نشتغل؟</em></h2></div>
+        <ol class="timeline" id="timeline">
+            <li class="timeline__line" aria-hidden="true"><i></i></li>
+            <li class="tl"><span>1</span><div><h3>نفهم فكرتك</h3><p>نسمع منك ونحدد المطلوب</p></div></li>
+            <li class="tl"><span>2</span><div><h3>نصمم الشكل</h3><p>توافق على الشاشات قبل البرمجة</p></div></li>
+            <li class="tl"><span>3</span><div><h3>نبني ونختبر</h3><p>متابعة مستمرة معاك</p></div></li>
+            <li class="tl"><span>4</span><div><h3>نطلق وندعمك</h3><p>ننشر ونكمل معاك</p></div></li>
+        </ol>
+    </div>
+</section>
+
+<script>
+(() => {
+    const box = document.getElementById('timeline');
+    const line = box.querySelector('.timeline__line');
+    const fill = line.firstElementChild;
+    const steps = [...box.querySelectorAll('.tl')];
+    const mobile = matchMedia('(max-width: 800px)');
+    const SPEED = 0.005; // أقل = أبطأ
+    let current = 0;
+
+    function frame() {
+        const last = steps[steps.length - 1].offsetTop - steps[0].offsetTop;
+        line.style.height = mobile.matches ? last + 'px' : '';
+        const distance = mobile.matches ? last : innerHeight * 0.45;
+        const target = Math.min(Math.max((innerHeight * 0.8 - box.getBoundingClientRect().top) / distance, 0), 1);
+        current += Math.max(-SPEED, Math.min(SPEED, target - current));
+        fill.style.transform = mobile.matches ? `scaleY(${current})` : `scaleX(${current})`;
+        steps.forEach((s, i) => s.classList.toggle('is-on', current > 0 && current >= i / 3 - 0.001));
+        requestAnimationFrame(frame);
+    }
+    frame();
+})();
+</script>
+    const box = document.getElementById('timeline');
+    const line = box.querySelector('.timeline__line');
+    const fill = line.firstElementChild;
+    const steps = [...box.querySelectorAll('.tl')];
+    const SPEED = 0.005; // أقل = أبطأ
+    let current = 0;
+
+    function frame() {
+        const length = steps[steps.length - 1].offsetTop;
+        line.style.height = length + 'px';
+        const target = Math.min(Math.max((innerHeight * 0.7 - box.getBoundingClientRect().top) / length, 0), 1);
+        current += Math.max(-SPEED, Math.min(SPEED, target - current));
+        fill.style.transform = `scaleY(${current})`;
+        steps.forEach(s => s.classList.toggle('is-on', current > 0 && current * length >= s.offsetTop - 1));
+        requestAnimationFrame(frame);
+    }
+    frame();
+})();
+</script>
     <!-- ========== SELECTED WORK ========== -->
     <section class="section section--dark" id="work">
         <div class="container">
