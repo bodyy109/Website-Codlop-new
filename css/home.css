@@ -1107,3 +1107,20 @@ header nav a[aria-current="page"]:hover {
 
 *, *::before, *::after { font-family: 'TH Sans', sans-serif !important; }
 h1, h1 *, h2, h2 *, h3, h3 * { font-family: 'TH Display', 'TH Sans', serif !important; }
+.hero__cta .btn--primary,
+.hero__cta .btn--primary:hover {
+    background: #01133F !important;
+    border: 1px solid #01133F !important;
+    color: #fff !important;
+    box-shadow: none !important;
+}
+
+.hero__cta .btn--ghost,
+.hero__cta .btn--ghost:hover {
+    background: transparent !important;
+    border: 1px solid rgba(255, 255, 255, .35) !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+.hero__cta .btn--ghost:hover { border-color: #fff !important; }
