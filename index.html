@@ -430,33 +430,54 @@
     </section>
 
     <!-- ========== WHY CODLOP ========== -->
-    <section class="section section--soft" id="why">
-        <div class="container">
-            <header class="section__head reveal">
-                <span class="eyebrow">05 / WHY CODLOP</span>
-                <h2>لماذا <em>كود لوب؟</em></h2>
-                <p>تعاون واضح من الاتفاق على نطاق الشغل إلى ما بعد الإطلاق.</p>
-            </header>
+<style>
+.why { padding: 96px 0; color: #fff; background: radial-gradient(600px 420px at 10% 80%, rgba(124,58,237,.6), transparent 70%), radial-gradient(500px 360px at 90% 10%, rgba(167,139,250,.4), transparent 70%), #01133F; }
+.why h2 { font-size: clamp(32px, 4vw, 52px); color: #fff; margin-bottom: 8px; }
+.why h2 em { font-style: normal; color: #a78bfa; }
+.why__sub { color: #c5cce6; margin-bottom: 40px; }
+.stack { display: flex; flex-direction: column; gap: 35vh; max-width: 860px; margin: 0 auto; }
+.scard { position: sticky; top: calc(100px + var(--i) * 22px); margin-bottom: calc((2 - var(--i)) * 22px); min-height: 300px; padding: 36px; border-radius: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; transform-origin: top center; border: 1px solid rgba(255,255,255,.35); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 -14px 30px rgba(1,19,63,.4); backdrop-filter: blur(28px) saturate(150%); -webkit-backdrop-filter: blur(28px) saturate(150%); }
+.scard--1 { background: linear-gradient(135deg, rgba(124,58,237,.95), rgba(96,42,200,.92)); }
+.scard--2 { background: linear-gradient(135deg, rgba(237,231,253,.97), rgba(214,202,250,.95)); color: #01133F; }
+.scard--3 { background: linear-gradient(135deg, rgba(167,139,250,.96), rgba(146,112,244,.93)); color: #01133F; }
+.scard span { font-size: 80px; line-height: 1; font-weight: 700; opacity: .4; }
+.scard h3 { font-size: clamp(22px, 3vw, 32px); margin-bottom: 8px; }
+.scard p { font-size: 16px; }
+@media (max-width: 720px) {
+    .scard { min-height: 260px; padding: 24px; }
+    .scard span { font-size: 60px; }
+}
+</style>
 
-            <div class="reasons">
-                <article class="card reason reason--featured reveal spotlight" style="--d: 0">
-                    <span class="card__index">01</span>
-                    <h3>فريق واحد للمشروع</h3>
-                    <p>تتعامل مع فريق واحد يتولى التصميم والتطوير والتشغيل.</p>
-                </article>
-                <article class="card reason reveal spotlight" style="--d: 0.1">
-                    <span class="card__index">02</span>
-                    <h3>عقد واضح</h3>
-                    <p>نتفق على نطاق الشغل والتسليمات والمدة قبل ما نبدأ.</p>
-                </article>
-                <article class="card reason reveal spotlight" style="--d: 0.2">
-                    <span class="card__index">03</span>
-                    <h3>دعم بعد الإطلاق</h3>
-                    <p>نتابع المنتج معك بعد ما يبدأ عملاؤك يستخدمونه.</p>
-                </article>
-            </div>
+<section class="why">
+    <div class="container">
+        <h2>لماذا <em>كود لوب؟</em></h2>
+        <p class="why__sub">تعاون واضح من الاتفاق على نطاق الشغل إلى ما بعد الإطلاق.</p>
+        <div class="stack">
+            <article class="scard scard--1" style="--i:0"><span>01</span><div><h3>فريق واحد للمشروع</h3><p>تتعامل مع فريق واحد يتولى التصميم والتطوير والتشغيل.</p></div></article>
+            <article class="scard scard--2" style="--i:1"><span>02</span><div><h3>عقد واضح</h3><p>نتفق على نطاق الشغل والتسليمات والمدة قبل ما نبدأ.</p></div></article>
+            <article class="scard scard--3" style="--i:2"><span>03</span><div><h3>دعم بعد الإطلاق</h3><p>نتابع المنتج معك بعد ما يبدأ عملاؤك يستخدمونه.</p></div></article>
         </div>
-    </section>
+    </div>
+</section>
+
+<script>
+(() => {
+    const cards = [...document.querySelectorAll('.scard')];
+    const update = () => {
+        cards.forEach((card, i) => {
+            let covered = 0;
+            cards.slice(i + 1).forEach(next => {
+                const distance = next.getBoundingClientRect().top - parseFloat(getComputedStyle(next).top);
+                covered += Math.min(Math.max(1 - distance / next.offsetHeight, 0), 1);
+            });
+            card.style.transform = `scale(${1 - covered * 0.05})`;
+        });
+    };
+    addEventListener('scroll', update, { passive: true });
+    update();
+})();
+</script>
 
     <!-- ========== CTA ========== -->
     <section class="section cta-wrap" id="contact">
