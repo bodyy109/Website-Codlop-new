@@ -231,6 +231,20 @@
         </div>
     </section>
 <!-- ========== PROCESS WAVE ========== -->
+@media (max-width: 800px) {
+    .wave { position: relative; display: block; height: 850px; }
+    .wave::before {
+        content: ''; position: absolute; inset: 0; clip-path: inset(0 0 100% 0);
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 850' preserveAspectRatio='none'%3E%3Cpath d='M62 85C62 170 38 170 38 255S62 340 62 425S38 510 38 595S62 680 62 765' fill='none' stroke='%238B4AE3' stroke-width='3' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    }
+    .wave.is-visible::before { animation: wave-down 2.8s ease-in-out forwards; }
+    .wave li { display: block; position: relative; height: 170px; }
+    .wave .wn { position: absolute; top: 57px; left: calc(62% - 26px); margin: 0; }
+    .wave li:nth-of-type(even) .wn { left: calc(38% - 26px); }
+    .wave .wt { position: absolute; top: 35px; bottom: auto; left: 0; right: auto; width: 48%; margin: 0; padding: 0; display: block; text-align: center; background: none; border: 0; }
+    .wave li:nth-of-type(even) .wt { left: 52%; right: auto; }
+}
+@keyframes wave-down { to { clip-path: inset(0); } }
 <style>
 .wave { position: relative; height: 380px; list-style: none; margin: 0; padding: 0; }
 .wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
