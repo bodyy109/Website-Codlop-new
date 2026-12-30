@@ -1185,3 +1185,20 @@ header.navbar .btn:hover svg {
 }
 
 header.navbar .btn::before { display: none; }
+html header.navbar .navbar__links:not(.is-open) {
+    background: transparent !important;
+}
+
+html header.navbar .navbar__links a.is-active,
+html header.navbar .navbar__links a[aria-current="page"] {
+    background: #ede7fd !important;
+    color: #01133F !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    outline: 0 !important;
+}
+
+html[data-theme="dark"] header.navbar .navbar__links a.is-active,
+html[data-theme="dark"] header.navbar .navbar__links a[aria-current="page"] {
+    background: #ffffff !important;
+}
