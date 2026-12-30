@@ -1124,3 +1124,11 @@ h1, h1 *, h2, h2 *, h3, h3 * { font-family: 'TH Display', 'TH Sans', serif !impo
 }
 
 .hero__cta .btn--ghost:hover { border-color: #fff !important; }
+[data-theme="dark"] .wave .wn i {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+}
+
+[data-theme="dark"] .wave .wn i svg {
+    stroke: #ffffff !important;
+}
