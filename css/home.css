@@ -1132,3 +1132,36 @@ h1, h1 *, h2, h2 *, h3, h3 * { font-family: 'TH Display', 'TH Sans', serif !impo
 [data-theme="dark"] .wave .wn i svg {
     stroke: #ffffff !important;
 }
+/* ===== Glass capsule header ===== */
+header.navbar, header.navbar.is-scrolled {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    backdrop-filter: none !important; padding-top: 10px;
+}
+header.navbar .navbar__inner {
+    position: relative; height: 66px; padding: 0 14px 0 20px; border-radius: 999px;
+    background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 14px 36px -18px rgba(1,19,63,.35);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+header.navbar .navbar__links { background: rgba(1,19,63,.07); border-radius: 999px; }
+header.navbar .navbar__links a { border-radius: 999px; color: #33415f !important; background: transparent !important; }
+header.navbar .navbar__links a:hover { background: rgba(124,58,237,.14) !important; }
+header.navbar .navbar__links a.is-active,
+header.navbar .navbar__links a[aria-current="page"] {
+    background: #fff !important; color: #01133F !important;
+    box-shadow: 0 4px 12px -4px rgba(1,19,63,.3);
+}
+
+[data-theme="dark"] header.navbar .navbar__inner { background: rgba(20,30,75,.62); border-color: rgba(255,255,255,.2); }
+[data-theme="dark"] header.navbar .navbar__links { background: rgba(255,255,255,.08); }
+[data-theme="dark"] header.navbar .navbar__links a { color: #e4e0fb !important; }
+[data-theme="dark"] header.navbar .navbar__links a.is-active,
+[data-theme="dark"] header.navbar .navbar__links a[aria-current="page"] { color: #01133F !important; }
+
+@media (max-width: 960px) {
+    header.navbar .navbar__links.is-open { top: 76px; border-radius: 24px; background: rgba(255,255,255,.97); }
+    header.navbar .navbar__links.is-open a { padding: 11px 16px; }
+    header.navbar .navbar__links.is-open a.is-active { background: #ede7fd !important; }
+    [data-theme="dark"] header.navbar .navbar__links.is-open { background: rgba(14,24,66,.97); }
+    [data-theme="dark"] header.navbar .navbar__links.is-open a.is-active { background: #fff !important; }
+}
