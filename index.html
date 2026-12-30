@@ -296,6 +296,46 @@
   
 </script>
     <!-- ========== SELECTED WORK ========== -->
+     <!-- ========== PROCESS WAVE ========== -->
+<style>
+.wave { position: relative; height: 380px; list-style: none; margin: 0; padding: 0; }
+.wave > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke: none; }
+.wave > svg path { fill: none; stroke: #8B4AE3; stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.wn { position: absolute; left: var(--x); top: var(--y); width: 52px; height: 56px; margin: -28px 0 0 -26px; filter: drop-shadow(0 10px 10px rgba(124,58,237,.3)); opacity: 0; }
+.wn i { display: grid; place-items: center; width: 100%; height: 100%; background: var(--surface); color: #7c3aed; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); }
+.wt { position: absolute; left: var(--x); top: var(--t); width: 19%; margin-left: -9.5%; text-align: center; opacity: 0; }
+.wt u { display: block; text-decoration: none; font-size: 58px; line-height: 1; font-weight: 700; color: rgba(139,74,227,.2); }
+.wt h3 { font-size: 16px; margin-top: -10px; }
+.wt p { font-size: 13px; color: var(--muted); }
+.wt small { font-size: 12px; color: #8B4AE3; font-weight: 600; }
+.wave.is-visible > svg path { animation: wave-draw 2.6s ease-in-out forwards; }
+.wave.is-visible .wn, .wave.is-visible .wt { animation: wave-pop .6s var(--ease-out) calc(var(--i) * .55s + .1s) forwards; }
+@keyframes wave-draw { to { stroke-dashoffset: 0; } }
+@keyframes wave-pop { from { opacity: 0; transform: translateY(14px) scale(.9); } to { opacity: 1; transform: none; } }
+@media (max-width: 800px) {
+    .wave { height: auto; display: grid; gap: 26px; }
+    .wave > svg { display: none; }
+    .wave li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; }
+    .wn, .wt { position: static; margin: 0; }
+    .wt { width: auto; text-align: right; }
+    .wt u { display: none; }
+    .wt h3 { margin: 0; }
+}
+</style>
+
+<section class="section">
+    <div class="container">
+        <div class="section__head"><h2>كيف <em>نشتغل</em></h2></div>
+        <ol class="wave reveal">
+            <svg viewBox="0 0 1000 380" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M990 225C960 240 930 240 900 240C800 240 800 150 700 150S600 240 500 240S400 150 300 150S200 240 100 240C70 240 40 225 10 210"/></svg>
+            <li style="--i:0;--x:90%;--y:240px;--t:56px"><div class="wn"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg></i></div><div class="wt"><u>1</u><h3>أول مكالمة</h3><p>نسمع فكرتك ونفهم نشاطك</p><small>تستلم: ملخص المتطلبات</small></div></li>
+            <li style="--i:1;--x:70%;--y:150px;--t:190px"><div class="wn"><i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 14l2 2 4-4"/></svg></i></div><div class="wt"><u>2</u><h3>الاتفاق</h3><p>نحدد النطاق والمدة والتكلفة</p><small>تستلم: عرض مفصّل</small></div></li>
+            <li style="--i:2;--x:50%;--y:240px;--t:56px"><div class="wn"><i><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></i></div><div class="wt"><u>3</u><h3>التصميم</h3><p>تعتمد الشاشات قبل البرمجة</p><small>تستلم: تصميم الواجهات</small></div></li>
+            <li style="--i:3;--x:30%;--y:150px;--t:190px"><div class="wn"><i><svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></i></div><div class="wt"><u>4</u><h3>التطوير</h3><p>نبرمج ونراجع معك أول بأول</p><small>تستلم: نسخ للتجربة</small></div></li>
+            <li style="--i:4;--x:10%;--y:240px;--t:56px"><div class="wn"><i><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6M5 21h14"/></svg></i></div><div class="wt"><u>5</u><h3>الإطلاق والدعم</h3><p>ننشر المنتج ونتابعه معك</p><small>تستلم: المنتج شغّال</small></div></li>
+        </ol>
+    </div>
+</section>
     <section class="section section--dark" id="work">
         <div class="container">
             <header class="section__head section__head--light reveal">

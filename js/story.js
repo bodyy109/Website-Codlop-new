@@ -12,21 +12,7 @@
         footer.parentNode.insertBefore(s, footer);
     }
     if (page === 'index.html') {
-        section('كيف نشتغل', 'story-grid', [
-            ['1. أول مكالمة', 'نسمع فكرتك ونفهم نشاطك.', 'ملخص المتطلبات'],
-            ['2. الاتفاق', 'نحدد نطاق الشغل والمدة والتكلفة.', 'عرض مفصّل'],
-            ['3. التصميم', 'نصمم الشاشات وتعتمدها قبل البرمجة.', 'تصميم الواجهات'],
-            ['4. التطوير', 'نبرمج ونراجع معك أول بأول.', 'نسخ للتجربة'],
-            ['5. الإطلاق والدعم', 'ننشر المنتج ونتابعه معك.', 'المنتج شغّال']
-        ].map(function (x) { return '<article><h3>' + x[0] + '</h3><p>' + x[1] + '</p><small>تستلم: ' + x[2] + '</small></article>'; }));
-        section('وش قالوا عملاؤنا', 'story-grid', (data.reviews || []).map(function (r) {
-            return '<figure><img src="' + esc(r.logo) + '" alt=""><blockquote>' + esc(r.quote) + '</blockquote><figcaption>' + esc(r.name) + '</figcaption></figure>';
-        }));
-    }
-    if (page === 'about.html') {
-        section('رحلتنا', 'story-line', (data.timeline || []).map(function (t) {
-            return '<article><h3>' + esc(t.year) + '</h3><p>' + esc(t.text) + '</p></article>';
-        }));
+       
     }
     if (page === 'work.html') {
         section('قصص مشاريعنا', 'story-cases', (data.cases || []).map(function (c) {
