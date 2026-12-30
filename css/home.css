@@ -990,10 +990,6 @@ header a[aria-current="page"] {
   background-color: #7c3aed !important;
   color: #ffffff !important;
 }
-header nav a:hover {
-  background-color: #ede9fe !important; /* بنفسجي فاتح */
-  color: #6d28d9 !important;            /* كلام بنفسجي غامق */
-}
 
 header nav a.active:hover,
 header nav a.is-active:hover,
@@ -1165,3 +1161,27 @@ header.navbar .navbar__links a[aria-current="page"] {
     [data-theme="dark"] header.navbar .navbar__links.is-open { background: rgba(14,24,66,.97); }
     [data-theme="dark"] header.navbar .navbar__links.is-open a.is-active { background: #fff !important; }
 }
+header.navbar .navbar__links a:not(.is-active):not([aria-current="page"]):hover {
+    background: transparent !important;
+    color: #33415f !important;
+    box-shadow: none !important;
+}
+
+[data-theme="dark"] header.navbar .navbar__links a:not(.is-active):not([aria-current="page"]):hover {
+    color: #e4e0fb !important;
+}
+
+header.navbar .navbar__links a,
+header.navbar .navbar__links a:hover {
+    transition: none !important;
+    transform: none !important;
+}
+
+header.navbar .btn:hover,
+header.navbar .icon-btn:hover,
+header.navbar .btn:hover svg {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+header.navbar .btn::before { display: none; }
