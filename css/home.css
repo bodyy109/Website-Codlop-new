@@ -1202,3 +1202,18 @@ html[data-theme="dark"] header.navbar .navbar__links a.is-active,
 html[data-theme="dark"] header.navbar .navbar__links a[aria-current="page"] {
     background: #ffffff !important;
 }
+html .navbar__links .nav-indicator {
+    display: none !important;
+}
+
+html header.navbar .navbar__links a.is-active,
+html header.navbar .navbar__links a.is-active.is-covered {
+    background: #ede7fd !important;
+    color: #01133F !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] header.navbar .navbar__links a.is-active,
+html[data-theme="dark"] header.navbar .navbar__links a.is-active.is-covered {
+    background: #ffffff !important;
+}
