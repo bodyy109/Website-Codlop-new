@@ -1217,3 +1217,18 @@ html[data-theme="dark"] header.navbar .navbar__links a.is-active,
 html[data-theme="dark"] header.navbar .navbar__links a.is-active.is-covered {
     background: #ffffff !important;
 }
+@media (min-width: 1201px) {
+    html body header#navbar .navbar__inner { align-items: center; }
+    html body header#navbar .navbar__logo,
+    html body header#navbar .navbar__links,
+    html body header#navbar .navbar__actions .btn { height: 76px !important; box-sizing: border-box; }
+    html body header#navbar .icon-btn { width: 76px; height: 76px; }
+    html body header#navbar .navbar__links { padding: 6px 12px !important; align-items: stretch; }
+    html body header#navbar .navbar__links a:not(.navbar__mobile-cta) { justify-content: center; }
+
+    /* نفس التساوي لما يصغر مع السكرول */
+    html body header#navbar.hx-small .navbar__logo,
+    html body header#navbar.hx-small .navbar__links,
+    html body header#navbar.hx-small .navbar__actions .btn { height: 60px !important; }
+    html body header#navbar.hx-small .icon-btn { width: 60px; height: 60px; }
+}
