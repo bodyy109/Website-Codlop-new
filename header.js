@@ -42,12 +42,10 @@
   const main = ['index.html', 'services.html', 'work.html', 'contact.html'];
   const dock = document.createElement('div');
   dock.className = 'hx-dock';
-    dock.innerHTML = `<div class="hx-more" role="dialog" aria-modal="true" aria-label="المزيد" hidden>
-      <div class="hx-head"><b>المزيد</b><button type="button" class="hx-close" aria-label="إغلاق">✕</button></div>
-      <div class="hx-grid">${links.filter(a => !main.includes(a.getAttribute('href'))).map(item).join('')}</div>
-    </div>
+  dock.innerHTML = `<div class="hx-more" hidden>${links.filter(a => !main.includes(a.getAttribute('href'))).map(item).join('')}</div>
     <div class="hx-bar">${links.filter(a => main.includes(a.getAttribute('href'))).map(item).join('')}
     <button type="button" aria-expanded="false">${icon('M5 12h.1M12 12h.1M19 12h.1')}<span>المزيد</span></button></div>`;
+  document.body.appendChild(dock);
   const more = dock.querySelector('.hx-more');
   const btn = dock.querySelector('button');
   btn.onclick = () => {
