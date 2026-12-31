@@ -603,3 +603,23 @@
 <script src="js/story.js"></script>
 <script src="header.js" defer></script></body>
 </html>
+<script>
+(() => {
+    const box = document.querySelector('.quotes');
+    if (!box) return;
+    const cards = [...box.querySelectorAll('.quote')];
+    let i = 0, paused = false, timer;
+
+    box.addEventListener('touchstart', () => { paused = true; clearTimeout(timer); }, { passive: true });
+    box.addEventListener('touchend', () => { timer = setTimeout(() => paused = false, 4000); });
+
+    setInterval(() => {
+        const r = box.getBoundingClientRect();
+        const visible = r.top < innerHeight && r.bottom > 0;
+        if (paused || !visible || box.scrollWidth <= box.clientWidth) return;
+        i = (i + 1) % cards.length;
+        const card = cards[i].getBoundingClientRect();
+        box.scrollBy({ left: card.right - r.right, behavior: 'smooth' });
+    }, 3500);
+})();
+</script>
