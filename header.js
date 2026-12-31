@@ -83,7 +83,7 @@
   [data-theme="dark"] body header#navbar .navbar__links a.is-active, [data-theme="dark"] .hx-dock a.on { background: rgba(255,255,255,.14) !important; color: #c4b5fd !important; }
 
   .hx-dock { display: none; }
-  @media (max-width: 1100px) {
+  @media (max-width: 1200px) {
     body header#navbar .navbar__links, body header#navbar .nav-toggle, body header#navbar .navbar__actions .btn { display: none !important; }
     body header#navbar .navbar__inner { width: calc(100% - 24px) !important; justify-content: space-between; }
     body header#navbar .navbar__logo { height: 54px; }
@@ -96,7 +96,29 @@
     .hx-dock a, .hx-dock button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 60px; padding: 6px 4px; border: 0; background: none; border-radius: 999px; font: inherit; font-size: 11px; color: #33415f; }
     .hx-dock a.on { background: #ececf1; color: #7c3aed; }
     body { padding-bottom: 86px !important; }
-  }`;
+  }
+  /* مسافات أوسع وخط ثمانية */
+  @font-face { font-family: 'TH Nav'; src: url('fonts/thmanyahserifdisplay-Medium.woff2') format('woff2'); font-display: swap; }
+  body header#navbar, body header#navbar a, body header#navbar b, body header#navbar small, .hx-dock, .hx-dock a, .hx-dock button {
+    font-family: 'Thmanyah Sans', 'TH Nav', sans-serif !important; }
+  body header#navbar .navbar__inner { gap: 16px; }
+  body header#navbar .navbar__links { padding: 8px 14px !important; gap: 10px; }
+  body header#navbar .navbar__links a:not(.navbar__mobile-cta) { min-width: 78px; padding: 8px 14px !important; gap: 5px; font-size: 15px; }
+  body header#navbar .navbar__links a span { max-height: 26px; }
+  .hx-i { width: 22px !important; height: 22px !important; }
+  body header#navbar .btn b { font-size: 16px; } body header#navbar .btn small { font-size: 13px; }
+  .hx-dock a, .hx-dock button { font-size: 13px; }
+  @media (min-width: 1201px) and (max-width: 1450px) {
+    body header#navbar .navbar__inner { gap: 8px; }
+    body header#navbar .navbar__links { padding: 8px !important; gap: 4px; }
+    body header#navbar .navbar__links a:not(.navbar__mobile-cta) { min-width: 62px; padding: 8px !important; font-size: 14px; }
+    body header#navbar .navbar__logo { padding: 0 14px; }
+    body header#navbar .btn small { display: none; }
+  }
+  /* يصغر مع السكرول */
+  body header#navbar.hx-small .navbar__links a span { max-height: 0; }
+  body header#navbar.hx-small .navbar__links a:not(.navbar__mobile-cta) { min-width: 56px; padding: 11px 12px !important; }
+`;
   document.head.appendChild(style);
 
   const shrink = () => nav.classList.toggle('hx-small', scrollY > 60);
@@ -104,7 +126,7 @@
   shrink();
 
   // رفع زر الواتساب العايم فوق الشريط
-  if (innerWidth <= 1100) {
+  if (innerWidth <= 1200) {
     document.querySelectorAll('a[href*="wa.me"]').forEach(a => {
       if (getComputedStyle(a).position === 'fixed') a.style.bottom = '96px';
     });
