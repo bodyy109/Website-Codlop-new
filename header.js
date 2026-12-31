@@ -48,9 +48,18 @@
     </div>
     <div class="hx-bar">${links.filter(a => main.includes(a.getAttribute('href'))).map(item).join('')}
     <button type="button" aria-expanded="false">${icon('M5 12h.1M12 12h.1M19 12h.1')}<span>المزيد</span></button></div>`;
-  const more = dock.querySelector('.hx-more');
-  const btn = dock.querySelector('button');
-  btn.onclick = () => {
+    const more = dock.querySelector('.hx-more');
+  const btn = dock.querySelector('.hx-bar button');
+  const toggleMore = open => {
+    more.hidden = !open;
+    dock.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.style.overflow = open ? 'hidden' : '';
+  };
+  btn.onclick = () => toggleMore(true);
+  dock.querySelector('.hx-close').onclick = () => toggleMore(false);
+  addEventListener('keydown', e => { if (e.key === 'Escape') toggleMore(false); });
+  matchMedia('(min-width: 1201px)').addEventListener('change', e => { if (e.matches) toggleMore(false); });
     more.hidden = !more.hidden;
     btn.setAttribute('aria-expanded', String(!more.hidden));
   };
@@ -139,10 +148,33 @@
   body header#navbar .navbar__links a.is-active .hx-on, body .hx-dock a.on .hx-on { display: block; }
   body header#navbar .navbar__links a.is-active .hx-off, body .hx-dock a.on .hx-off { display: none; }
 `;
+  @media (max-width: 1200px) {
+    body header#navbar [data-theme-toggle] { display: grid !important; place-items: center; }
+    body header#navbar .navbar__actions { display: flex; margin-inline-start: auto; }
+
+    .hx-dock.is-open { z-index: 9999; }
+    .hx-dock .hx-more:not([hidden]) {
+      display: block; position: fixed; z-index: 2; inset: 0; margin: 0; border: 0; border-radius: 0; overflow-y: auto;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 30px; background: #f6f7fb !important; }
+    .hx-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; font-size: 24px; color: #01133f; }
+    .hx-dock .hx-head .hx-close { min-width: 46px; width: 46px; height: 46px; justify-content: center; background: #fff; font-size: 18px; cursor: pointer; }
+    .hx-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .hx-dock .hx-grid a { justify-content: center; gap: 10px; min-height: 110px; border-radius: 22px; background: #fff; font-size: 15px; }
+    .hx-dock .hx-grid a.on { background: #ede7fd; }
+    [data-theme="dark"] .hx-dock .hx-more:not([hidden]) { background: #0b1230 !important; }
+    [data-theme="dark"] .hx-head { color: #ebf6ff; }
+    [data-theme="dark"] .hx-dock .hx-grid a, [data-theme="dark"] .hx-dock .hx-head .hx-close { background: #141c42; }
+  }
   document.head.appendChild(style);
   nav.classList.add('hx-ready');
 
-  const shrink = () => nav.classList.toggle('hx-small', scrollY > 60);
+    let lastY = scrollY;
+  const shrink = () => {
+    const y = Math.max(scrollY, 0);
+    if (y <= 60) nav.classList.remove('hx-small');
+    else if (Math.abs(y - lastY) > 4) nav.classList.toggle('hx-small', y > lastY);
+    if (Math.abs(y - lastY) > 4) lastY = y;
+  };
   addEventListener('scroll', shrink, { passive: true });
   shrink();
 
