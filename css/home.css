@@ -1232,3 +1232,20 @@ html[data-theme="dark"] header.navbar .navbar__links a.is-active.is-covered {
     html body header#navbar.hx-small .navbar__actions .btn { height: 60px !important; }
     html body header#navbar.hx-small .icon-btn { width: 60px; height: 60px; }
 }
+@media (min-width: 1201px) {
+    html body header#navbar .navbar__inner { gap: 0 !important; }
+
+    html body header#navbar .navbar__logo {
+        border-radius: 0 999px 999px 0 !important;
+        border-left: 0 !important;
+        box-shadow: none !important;
+    }
+    html body header#navbar .navbar__links {
+        border-radius: 999px 0 0 999px !important;
+        border-right: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* مسافة بين الكبسولة والزرارين */
+    html body header#navbar .navbar__actions { margin-inline-start: 16px; gap: 12px; }
+}
